@@ -59,7 +59,7 @@ canvas{display:block;width:100%;touch-action:none}
 <body>
 <div id="app">
  <div id="top">
-  <div class="row"><button id="load">Carica</button><input id="file" type="file" hidden><button id="demo">Demo</button><span id="name">Nessun brano (v3)</span><button id="vinyl" class="on">VINYL</button></div>
+  <div class="row"><button id="load">Carica</button><input id="file" type="file" hidden><button id="demo">Demo</button><span id="name">Nessun brano</span><button id="vinyl" class="on">VINYL</button></div>
   <div class="row"><span class="num" id="time">00:00.00</span><span class="num" id="pct" style="text-align:center">+0.00%</span><span class="num" id="tbpm" style="text-align:right">--.-</span><button id="tap">TAP</button><button id="sync">SYNC</button></div>
   <canvas id="zoom"></canvas><canvas id="over"></canvas>
  </div>
@@ -70,8 +70,8 @@ canvas{display:block;width:100%;touch-action:none}
 <div id="browser" hidden><div class="bh"><button id="bup">◀ Su</button><div id="bpath"></div><button id="bnew">Cartella…</button><button id="bone">File</button><button id="bx">✕</button></div><div id="blist"></div></div>
 <div id="sback"></div><div id="side"><button id="pclose">✕</button><div id="pcover"><img id="pimg" alt=""><span id="pph">♪</span></div><div id="ptitle"></div><div id="pinfo"></div><div id="pmeta" class="pl"></div><button id="pload">Carica</button></div>
 <script>
-window.addEventListener('error',ev=>{try{let d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#7a0000;color:#fff;font:12px monospace;padding:6px;max-height:30vh;overflow:auto';document.body.appendChild(d);}d.textContent+=(ev.message||'errore')+' @'+(ev.lineno||'?')+'\n';}catch(e){}});
-window.addEventListener('unhandledrejection',ev=>{try{let d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#7a0000;color:#fff;font:12px monospace;padding:6px;max-height:30vh;overflow:auto';document.body.appendChild(d);}d.textContent+='promessa: '+((ev.reason&&(ev.reason.message||ev.reason))||'?')+'\n';}catch(e){}});
+window.addEventListener('error',ev=>{try{console.log(ev.message);}catch(e){}});
+window.addEventListener('unhandledrejection',ev=>{try{console.log(ev.reason);}catch(e){}});
 
 const $=id=>document.getElementById(id);
 // Motore audio: stesso codice per AudioWorklet e per il ripiego ScriptProcessor
@@ -398,7 +398,7 @@ function nDir(path,name){
   for(const e of r.items)yield[e.name,e.dir?nDir(e.path,e.name):nFile(e)];
  }};
 }
-const dbg=t=>{try{let d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#7a0000;color:#fff;font:12px monospace;padding:6px;max-height:30vh;overflow:auto';document.body.appendChild(d);}d.textContent+=t+'\n';}catch(e){}};
+const dbg=t=>{try{console.log(t);}catch(e){}};
 async function nativeStart(){
  try{
   dbg('carica: NP='+!!NP);
@@ -654,7 +654,7 @@ function frame(now=performance.now()){
  requestAnimationFrame(frame);
 }
 setPct(0);frame();
-try{document.getElementById('name').textContent='Nessun brano (v3 ok)';}catch(e){}
+try{document.getElementById('name').textContent='Nessun brano';}catch(e){}
 </script>
 </body>
 </html>
