@@ -70,6 +70,8 @@ canvas{display:block;width:100%;touch-action:none}
 <div id="browser" hidden><div class="bh"><button id="bup">◀ Su</button><div id="bpath"></div><button id="bnew">Cartella…</button><button id="bone">File</button><button id="bx">✕</button></div><div id="blist"></div></div>
 <div id="sback"></div><div id="side"><button id="pclose">✕</button><div id="pcover"><img id="pimg" alt=""><span id="pph">♪</span></div><div id="ptitle"></div><div id="pinfo"></div><div id="pmeta" class="pl"></div><button id="pload">Carica</button></div>
 <script>
+window.addEventListener('error',ev=>{try{let d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#7a0000;color:#fff;font:12px monospace;padding:6px;max-height:30vh;overflow:auto';document.body.appendChild(d);}d.textContent+=(ev.message||'errore')+' @'+(ev.lineno||'?')+'\n';}catch(e){}});
+
 const $=id=>document.getElementById(id);
 // Motore audio: stesso codice per AudioWorklet e per il ripiego ScriptProcessor
 function Engine(sr){
@@ -363,7 +365,7 @@ async function renderDir(){
  const y=BL.scrollTop;BL.replaceChildren(...rows);BL.scrollTop=y;
 }
 // Dentro l'APK la lettura delle cartelle la fa Android (plugin DekFs): veloce e senza limiti
-const NP=(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())?Capacitor.registerPlugin('DekFs'):null;
+let NP=null;try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())NP=Capacitor.registerPlugin('DekFs');}catch(e){NP=null;}
 const ROOT='/storage/emulated/0';
 const b64u=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;};
 function nFile(e){
