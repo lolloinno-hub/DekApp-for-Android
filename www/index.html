@@ -386,16 +386,19 @@ function nDir(path,name){
   for(const e of r.items)yield[e.name,e.dir?nDir(e.path,e.name):nFile(e)];
  }};
 }
+const dbg=t=>{try{let d=document.getElementById('errbox');if(!d){d=document.createElement('div');d.id='errbox';d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#7a0000;color:#fff;font:12px monospace;padding:6px;max-height:30vh;overflow:auto';document.body.appendChild(d);}d.textContent+=t+'\n';}catch(e){}};
 async function nativeStart(){
  try{
-  if(!(await NP.hasAccess()).access){
+  dbg('carica: NP='+!!NP);
+  const acc=await NP.hasAccess();dbg('accesso file: '+JSON.stringify(acc));
+  if(!acc.access){
    note('Consenti "Accesso a tutti i file" a DekApp, poi torna qui e premi Carica');
-   await NP.requestAccess();return true;
+   dbg('apro impostazioni');await NP.requestAccess();return true;
   }
   const root=nDir(ROOT,'Galaxy S24');dirStack=[root];scrolls=[];cache.clear();
   try{const r=await NP.list({path:ROOT});if(!r.items.length)note('Cartella vuota: accesso ai file non attivo?');const m=r.items.find(e=>e.dir&&e.name==='Music');if(m)dirStack.push(nDir(m.path,m.name));}catch(e){}
   BR.hidden=false;renderDir();return true;
- }catch(e){note('Errore cartelle: '+((e&&(e.message||e.errorMessage||e.name))||e));return false;}
+ }catch(e){dbg('ERRORE: '+((e&&(e.message||e.errorMessage||e.name))||JSON.stringify(e)));note('Errore cartelle');return false;}
 }
 async function pickDir(){
  try{
@@ -407,6 +410,7 @@ async function pickDir(){
  }
 }
 async function startLoad(){
+ dbg('startLoad NP='+!!NP);
  if(NP&&await nativeStart())return;
  if(window.showDirectoryPicker&&await pickDir())return;
  viaList=false;$('file').click();
