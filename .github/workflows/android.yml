@@ -19,8 +19,16 @@ jobs:
           sed -i 's#<application#<uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />\n    <application#' android/app/src/main/AndroidManifest.xml
           grep -n MANAGE_EXTERNAL android/app/src/main/AndroidManifest.xml
       - run: npx cap sync android
-      - run: chmod +x gradlew && ./gradlew assembleDebug
+      - name: Costruisci APK (con nuovi tentativi se Maven risponde 429)
         working-directory: android
+        run: |
+          chmod +x gradlew
+          for i in 1 2 3 4 5; do
+            ./gradlew assembleDebug --no-daemon && exit 0
+            echo "Tentativo $i fallito, aspetto e riprovo"
+            sleep $((i*60))
+          done
+          exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: dekapp-apk
