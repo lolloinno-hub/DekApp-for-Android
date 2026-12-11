@@ -366,7 +366,7 @@ async function renderDir(){
  const y=BL.scrollTop;BL.replaceChildren(...rows);BL.scrollTop=y;
 }
 // Dentro l'APK la lettura delle cartelle la fa Android (plugin DekFs): veloce e senza limiti
-let NP=null;try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())NP=Capacitor.registerPlugin('DekFs');}catch(e){NP=null;}
+let NP=null;try{const C=window.Capacitor;if(C){NP=(C.Plugins&&C.Plugins.DekFs)||(C.registerPlugin?C.registerPlugin('DekFs'):null)||null;}}catch(e){NP=null;}
 const ROOT='/storage/emulated/0';
 const b64u=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer;};
 function nFile(e){
@@ -410,7 +410,7 @@ async function pickDir(){
  }
 }
 async function startLoad(){
- dbg('startLoad NP='+!!NP);
+ dbg('startLoad NP='+!!NP+' cap='+!!window.Capacitor+' plugins='+(window.Capacitor&&window.Capacitor.Plugins?Object.keys(window.Capacitor.Plugins).join(','):'-'));
  if(NP&&await nativeStart())return;
  if(window.showDirectoryPicker&&await pickDir())return;
  viaList=false;$('file').click();
